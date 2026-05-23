@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-05-23 (夜) – chore(test): Vitest 基盤導入とコア lib ユニットテスト
+
+- chore: vitest@4 / @vitest/coverage-v8 / vite-tsconfig-paths を devDeps に追加
+- chore: `vitest.config.ts` をルートに新設（environment: node・globals・@/* paths 解決・coverage は lib/** のみ対象、副作用大の notion/lineBot/gemini/sentry 等は除外）
+- chore: `package.json` scripts に `test` / `test:watch` / `test:coverage` 追加
+- test: `__tests__/lib/calibration.test.ts` 新規 (8 ケース)。サンプル数閾値・顧客修正除外・トレーナー修正反映・係数クリッピング (0.7-1.3)・上下5%トリム・分母0 NaN防止・minSamples override
+- test: `__tests__/lib/goalCalc.test.ts` 新規 (21 ケース)。activityFactor・calcBmr (男女・性別未設定)・daysUntil・calcGoals (減量/増量/筋肥大/現状維持・targetDate 有無・PFC が目標体重基準・1日±1000kcal 警告)
+- test: `__tests__/lib/stripe.test.ts` 新規 (17 ケース)。Volume tier 境界 (20/50)・各 tier 単価・getMonthlyTotal 月額・subscriptionStatusToNotion 全 status マッピング (trial 解約パターンの注記コメント含む)
+- test: `__tests__/lib/onboardingTokens.test.ts` 新規 (7 ケース)。1回 consume / シングルユース / 15分 TTL (vi.useFakeTimers)・UUID 形式・横断改ざん検知・100 件衝突なし
+- 全 58 テスト pass。lines coverage は lib のコア機能で 70%+ 想定（次フェーズで repository/* と withTenant も追加予定）
+- 影響範囲: バックエンドのみ。`npm run build` を破壊しないことを確認済み。next build は __tests__/ を取り込まないので bundle 影響なし
+- 残課題: lib/withTenant (AsyncLocalStorage)・lib/inviteToken (もし存在すれば)・lib/seats (Notion mock 必要)・lib/passwordReset の単体テスト
+- 関連: 2026-05-16 朝の体重登録事故再発防止の素地。
+
 ## 2026-05-22 – feat: セルフサーブ・オンボーディング Phase 1（ジム経営者向け LINE 連携ウィザード）
 - feat(A): テナント別 LIFF ランタイム解決。`GET /api/public/tenant-config?tenantId=` を追加（CORS 許可・s-maxage キャッシュ）。`lib/liff.ts` の `initLiff(overrideLiffId?)` を後方互換拡張。`lib/tenantLiff.ts` 新規追加（URL ?tenantId= → tenant-config fetch → liff.init）。`/home`・`/home/register` が tenantId 解決に対応
 - feat(B): リッチメニュー自動構築 `lib/lineRichMenu.ts` 新規追加。`public/richmenu-default.png`（2500×1686）生成。createRichMenu / deleteRichMenu（冪等）実装
