@@ -8,6 +8,7 @@
 - scripts: `copy-notion-to-db.mjs`（Notion からのコピーと全件・全列の照合）
 - 影響範囲: 顧客側 / 管理画面 / API / DB（`005_notion_store.sql`・追加のみ）。画面の変更なし
 - 注意: DB が本体の環境では、Notion を直接直しても画面には反映されない
+- 手順: `docs/NOTION_TO_NEON.md`
 
 ## 2026-06-15 – perf(LIFF): ホーム表示速度の改善4点（予測キャッシュ/ファーストビュー優先/画像遅延/予測並列）（branch: staging）
 - perf(#1 予測キャッシュ): `/api/predict-weight` にサーバ側キャッシュを追加（`lib/cache`、ユーザー×日付キー・TTL30分）。Gemini呼び出しと30日Notionクエリを丸ごとスキップ。体重/運動の保存は `invalidate('')` でこのキャッシュも消えるため保存直後は再計算。データ不足/成功の両分岐を payload に統一してキャッシュ
