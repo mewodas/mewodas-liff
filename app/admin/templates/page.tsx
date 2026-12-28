@@ -271,7 +271,7 @@ export default function AdminTemplatesPage() {
                 </li>
               ) : (
                 <li key={t.id} className="bg-white rounded-2xl border border-stone-200 shadow-sm p-3">
-                  <div className="flex items-start gap-2">
+                  <div className="flex flex-wrap items-start gap-2 sm:flex-nowrap">
                     <div className="flex-col flex-shrink-0 flex gap-0.5">
                       <button
                         type="button"
@@ -316,7 +316,7 @@ export default function AdminTemplatesPage() {
                       )}
                     </div>
                     {!t.id.startsWith('default-') && (
-                      <div className="flex gap-1.5 flex-shrink-0 flex-wrap">
+                      <div className="flex w-full flex-shrink-0 flex-wrap justify-end gap-1.5 sm:w-auto">
                         <button
                           type="button"
                           onClick={() => setEditingId(t.id)}

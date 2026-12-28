@@ -130,6 +130,14 @@ const TABS: Tab[] = [
   },
 ];
 
+// モバイルの下タブ。スマホで毎日使う画面だけに絞る（残りは「メニュー」から）
+const BOTTOM_TABS: { suffix: string; label: string; Icon: LucideIcon }[] = [
+  { suffix: '/customers', label: '顧客', Icon: Users },
+  { suffix: '/progress', label: '進捗', Icon: TrendingUp },
+  { suffix: '/meals', label: '食事', Icon: UtensilsCrossed },
+  { suffix: '/reports', label: 'レポート', Icon: Send },
+];
+
 type Me = {
   email: string;
   role: 'master' | 'tenant_admin';
@@ -427,7 +435,7 @@ export default function AdminShell({
         </nav>
 
         {/* フッター: アカウント / ログアウト */}
-        <div className="border-t border-stone-200 p-3 space-y-1">
+        <div className="border-t border-stone-200 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-1">
           {me?.role === 'tenant_admin' && (
             <Link
               href={`${base}/account/password`}
@@ -500,8 +508,38 @@ export default function AdminShell({
         </header>
 
         {/* コンテンツ: 大画面でも中央寄せの余白を作らず幅いっぱいに使う（PCサイズと同じ見え方） */}
-        <main className="flex-1 w-full px-3 sm:px-4 lg:px-6 py-4">{children}</main>
+        <main className="flex-1 w-full px-3 sm:px-4 lg:px-6 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-4">{children}</main>
       </div>
+
+      {/* モバイル: 下のタブ（よく使う4画面＋メニュー）。md 以上は左のサイドバーを使う */}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        aria-label="よく使う画面"
+      >
+        {BOTTOM_TABS.map((t) => {
+          const href = `${base}${t.suffix}`;
+          const active = pathname.startsWith(href) || (t.suffix === '/customers' && pathname === base);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              className={`flex h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-bold ${active ? accentText : 'text-stone-500'}`}
+            >
+              <t.Icon className="h-6 w-6" strokeWidth={active ? 2.4 : 2} />
+              {t.label}
+            </Link>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setDrawerOpen(true)}
+          className="flex h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-bold text-stone-500"
+        >
+          <Menu className="h-6 w-6" strokeWidth={2} />
+          メニュー
+        </button>
+      </nav>
     </div>
   );
 }
