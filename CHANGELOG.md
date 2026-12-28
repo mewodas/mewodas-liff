@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-28 12:20 – release: 上記を本番(main)へ反映し、本番の保存先も Neon に切り替え（社長指示 12/28）
+- 影響範囲: 顧客側 / 管理画面 / API / DB。以後 Notion は控え（直接直しても画面に出ない）
+
 ## 2026-12-28 12:10 – feat(store): データの保存先を Notion → Neon に切り替えられるようにした（branch: staging・本番は未切り替え）
 - feat(lib/store): Notion API と同じ操作を Neon 上で行う層を追加（`shape.ts` 変換・検索 / `db.ts` 読み書き / `backup.ts` Notion への控え送信 / `index.ts` 入口）。Notion を呼ぶ15か所を `notionApiFetch` に統一
 - 切り替えは環境変数 `DATA_BACKEND=db`。**未設定なら今までどおり Notion**（本番は未設定）。DB 内は `space`（production / staging）で分離
