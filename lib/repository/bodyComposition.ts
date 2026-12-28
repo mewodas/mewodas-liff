@@ -1,3 +1,4 @@
+import { notionApiFetch } from '@/lib/store';
 import { getCurrentTenant } from '@/lib/tenant';
 
 const NOTION_API_VERSION = '2022-06-28';
@@ -47,7 +48,7 @@ async function notionRequest(method: string, path: string, payload?: object): Pr
     if (attempt > 0) await new Promise((r) => setTimeout(r, 500 * 2 ** (attempt - 1)));
     let res: Response;
     try {
-      res = await fetch(`${NOTION_BASE}${path}`, {
+      res = await notionApiFetch(`${NOTION_BASE}${path}`, {
         method,
         headers: {
           Authorization: `Bearer ${apiKey}`,

@@ -1,3 +1,4 @@
+import { notionApiFetch } from '@/lib/store';
 import { getCached, setCached, invalidate } from './cache';
 import { getCurrentTenant } from './tenant';
 import { FITMEAL_PLANS_DB_ID } from './tenant';
@@ -103,7 +104,7 @@ async function notionFetch(
     }
     let res: Response;
     try {
-      res = await fetch(`${NOTION_BASE}${path}`, {
+      res = await notionApiFetch(`${NOTION_BASE}${path}`, {
         method,
         headers: {
           Authorization: `Bearer ${apiKey}`,

@@ -1,3 +1,5 @@
+import { notionApiFetch } from '@/lib/store';
+
 // デモ/サンプル顧客の食事・体重・個人シートを「今日基準」で再生成する共有関数。
 //
 // 対象: LINEユーザーID が `SAMPLE_` または `DEMO_` で始まる顧客（山田 花子）。
@@ -17,7 +19,7 @@ async function notionReq(
   path: string,
   payload?: object
 ): Promise<any> {
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,

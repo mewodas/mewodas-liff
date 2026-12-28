@@ -6,6 +6,7 @@
 //   - 役職 (rich_text) [任意]
 //   - 有効 (checkbox)
 
+import { notionApiFetch } from '@/lib/store';
 import { getTenantNotion } from '@/lib/notion';
 
 const NOTION_BASE = 'https://api.notion.com/v1';
@@ -31,7 +32,7 @@ export function isStaffConfigured(): boolean {
 async function notionRequest(method: string, path: string, body?: object): Promise<any> {
   const apiKey = getTenantNotion().apiKey;
   if (!apiKey) throw new Error('NOTION_API_KEY 未設定');
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,

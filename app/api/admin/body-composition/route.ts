@@ -1,3 +1,4 @@
+import { notionApiFetch } from '@/lib/store';
 import { NextRequest, NextResponse } from 'next/server';
 import { withAdminTenant } from '@/lib/withTenant';
 import {
@@ -23,7 +24,7 @@ const NOTION_BASE = 'https://api.notion.com/v1';
 
 async function notionPatch(pageId: string, properties: Record<string, unknown>): Promise<void> {
   const apiKey = process.env.NOTION_MASTER_API_KEY ?? process.env.NOTION_API_KEY ?? '';
-  const res = await fetch(`${NOTION_BASE}/pages/${pageId}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}/pages/${pageId}`, {
     method: 'PATCH',
     headers: {
       Authorization: `Bearer ${apiKey}`,

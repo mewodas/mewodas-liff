@@ -1,3 +1,4 @@
+import { notionApiFetch } from '@/lib/store';
 import { NextResponse } from 'next/server';
 import { withAdminTenant } from '@/lib/withTenant';
 import { listCustomers } from '@/lib/repository/customers';
@@ -18,7 +19,7 @@ function jstToday(): string {
 
 async function notionQuery(apiKey: string, dbId: string, body: Record<string, unknown>): Promise<any> {
   if (!apiKey) throw new Error('NOTION_API_KEY 未設定');
-  const res = await fetch(`${NOTION_BASE}/databases/${dbId}/query`, {
+  const res = await notionApiFetch(`${NOTION_BASE}/databases/${dbId}/query`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,

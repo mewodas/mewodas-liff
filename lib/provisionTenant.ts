@@ -8,6 +8,7 @@
 //   - stripeCustomerId が既存テナントに紐づいていれば再実行をスキップし、既存テナントを返す。
 //   - Stripe webhook の二重発火 / リトライに耐えるための保険。
 
+import { notionApiFetch } from '@/lib/store';
 import {
   listTenantRows,
   createTenantCustomerDb,
@@ -36,7 +37,7 @@ async function notionRequest(
   path: string,
   payload: object
 ): Promise<any> {
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,

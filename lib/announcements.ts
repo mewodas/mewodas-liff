@@ -15,6 +15,7 @@
 // per-user の通知（前日レポート等）は lib/notifications.ts。
 // このモジュールは「全テナント or 特定テナント向けの放送告知」を扱う。
 
+import { notionApiFetch } from '@/lib/store';
 import { getCurrentTenant } from '@/lib/tenant';
 import { getCached, setCached, invalidate } from '@/lib/cache';
 
@@ -59,7 +60,7 @@ export function isAnnouncementsConfigured(): boolean {
 async function notionRequest(method: string, path: string, body?: object): Promise<unknown> {
   const apiKey = process.env.NOTION_API_KEY || '';
   if (!apiKey) throw new Error('NOTION_API_KEY 未設定');
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,
