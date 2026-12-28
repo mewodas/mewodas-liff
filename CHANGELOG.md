@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-28 12:10 – feat(store): データの保存先を Notion → Neon に切り替えられるようにした（branch: staging・本番は未切り替え）
+- feat(lib/store): Notion API と同じ操作を Neon 上で行う層を追加（`shape.ts` 変換・検索 / `db.ts` 読み書き / `backup.ts` Notion への控え送信 / `index.ts` 入口）。Notion を呼ぶ15か所を `notionApiFetch` に統一
+- 切り替えは環境変数 `DATA_BACKEND=db`。**未設定なら今までどおり Notion**（本番は未設定）。DB 内は `space`（production / staging）で分離
+- 書き込みは DB と待ち行列（nx_outbox）へ同時に確定し、応答後に順番どおり Notion へ送る。送り残しは `cron/update-calibrations` の先頭で1日1回送る
+- feat(api): 食事管理GAS 用の窓口 `/api/notion-db/v1/...`（鍵は NOTION_API_KEY・DB が本体でない環境では 501）
+- scripts: `copy-notion-to-db.mjs`（Notion からのコピーと全件・全列の照合）
+- 影響範囲: 顧客側 / 管理画面 / API / DB（`005_notion_store.sql`・追加のみ）。画面の変更なし
+- 注意: DB が本体の環境では、Notion を直接直しても画面には反映されない
+
 ## 2026-06-15 – perf(LIFF): ホーム表示速度の改善4点（予測キャッシュ/ファーストビュー優先/画像遅延/予測並列）（branch: staging）
 - perf(#1 予測キャッシュ): `/api/predict-weight` にサーバ側キャッシュを追加（`lib/cache`、ユーザー×日付キー・TTL30分）。Gemini呼び出しと30日Notionクエリを丸ごとスキップ。体重/運動の保存は `invalidate('')` でこのキャッシュも消えるため保存直後は再計算。データ不足/成功の両分岐を payload に統一してキャッシュ
 - perf(#2 ファーストビュー優先): `/api/today` に `?stats=0` を追加し、ホームは30日集計（連続記録バッジ）を待たずに今日の食事・目標を返す。バッジ統計は新設 `/api/stats` から別途取得（`lib/streakStats.ts` に `computeStreakStats` を抽出して共用）。他ページ（badges/prediction/exercise/meal-detail）は従来どおりフル版で後方互換。`LiffGate` はバッジ用に独立 `stats` state＋`/api/stats` 取得 effect（今日基準・日付ナビで再取得しない）

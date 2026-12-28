@@ -12,6 +12,7 @@
 //
 // オプション環境変数: LINE_CHANNEL_ACCESS_TOKEN（あれば LINE push 同時実行）
 
+import { notionApiFetch } from '@/lib/store';
 import { getTenantNotion } from '@/lib/notion';
 import { getCurrentTenant } from '@/lib/tenant';
 import { getCached, setCached, invalidate } from '@/lib/cache';
@@ -56,7 +57,7 @@ export function isNotificationsConfigured(): boolean {
 async function notionRequest(method: string, path: string, body?: object): Promise<any> {
   const apiKey = getTenantNotion().apiKey;
   if (!apiKey) throw new Error('NOTION_API_KEY 未設定');
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,

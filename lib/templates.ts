@@ -8,6 +8,7 @@
 //   - AI生成 (checkbox)         ：true=AIで本文を自動生成、false=固定本文を使用
 //   - AIプロンプト (rich_text)  ：AI生成時の追加指示
 
+import { notionApiFetch } from '@/lib/store';
 import { getTenantNotion } from '@/lib/notion';
 import { getCached, setCached, invalidate } from '@/lib/cache';
 import { getCurrentTenant } from '@/lib/tenant';
@@ -40,7 +41,7 @@ export function isTemplatesConfigured(): boolean {
 async function notionRequest(method: string, path: string, body?: object): Promise<any> {
   const apiKey = getTenantNotion().apiKey;
   if (!apiKey) throw new Error('NOTION_API_KEY 未設定');
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,

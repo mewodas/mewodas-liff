@@ -3,6 +3,7 @@
 // 1テナント = 1〜N 店舗。1顧客 = 1店舗に所属。
 // レポート末尾の署名にも使用。
 
+import { notionApiFetch } from '@/lib/store';
 import { getCurrentTenant } from './tenant';
 import { getCached, setCached, invalidate } from './cache';
 
@@ -29,7 +30,7 @@ export type Store = {
 async function notionRequest(method: string, path: string, body?: object): Promise<any> {
   const apiKey = getCurrentTenant().notionApiKey || process.env.NOTION_API_KEY || '';
   if (!apiKey) throw new Error('NOTION_API_KEY 未設定');
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,

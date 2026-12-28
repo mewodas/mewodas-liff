@@ -16,6 +16,7 @@
 //   - LINE送信 (checkbox)
 //   - 有効 (checkbox)
 
+import { notionApiFetch } from '@/lib/store';
 import { getCached, setCached, invalidate } from '@/lib/cache';
 
 const NOTION_BASE = 'https://api.notion.com/v1';
@@ -61,7 +62,7 @@ export function isScheduledReportsConfigured(): boolean {
 async function notionRequest(method: string, path: string, body?: object): Promise<unknown> {
   const apiKey = process.env.NOTION_API_KEY || '';
   if (!apiKey) throw new Error('NOTION_API_KEY 未設定');
-  const res = await fetch(`${NOTION_BASE}${path}`, {
+  const res = await notionApiFetch(`${NOTION_BASE}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${apiKey}`,

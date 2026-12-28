@@ -10,6 +10,7 @@
 //   - Vercel Cron は Authorization: Bearer CRON_SECRET を送る
 //   - 手動実行用: ?secret=XXX クエリパラメータでも可
 
+import { isDbBackend } from '@/lib/store';
 import { NextRequest, NextResponse } from 'next/server';
 import { checkCronAuth } from '@/lib/cronAuth';
 import {
@@ -59,6 +60,16 @@ function tenantRowToConfig(r: TenantRow): TenantConfig {
 export async function GET(req: NextRequest) {
   const authError = checkCronAuth(req);
   if (authError) return authError;
+
+  // Notion（控え）への送り残しを1日1回まとめて送る。失敗しても本処理は続ける
+  if (isDbBackend()) {
+    try {
+      const { dailyBackupMaintenance } = await import('@/lib/store/backup');
+      console.log('[store] 控えの日次処理', await dailyBackupMaintenance());
+    } catch (e) {
+      console.error('[store] 控えの日次処理に失敗', e);
+    }
+  }
 
   const startedAt = Date.now();
   const now = jstNow();
