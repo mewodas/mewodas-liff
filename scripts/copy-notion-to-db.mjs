@@ -104,9 +104,9 @@ async function doDatabase(dbId) {
   const def = await notion('GET', `/databases/${dbId}`);
   const title = def.title.map((t) => t.plain_text).join('');
   let pages = await all('POST', `/databases/${dbId}/query`);
-  if (space === 'staging' && dbId === TENANTS) {
-    // テスト環境には本番の店舗を入れない（本番のデータに触れないように）
-    pages = pages.filter((p) => p.properties.tenant_id.rich_text[0]?.plain_text === 'mewodas-staging');
+  if (dbId === TENANTS) {
+    // 本番とテストの店舗を互いに混ぜない（片方のデータにもう片方から触れないように）
+    pages = pages.filter((p) => (p.properties.tenant_id.rich_text[0]?.plain_text === 'mewodas-staging') === (space === 'staging'));
   }
   const schema = packSchema(def.properties);
   if (!checkOnly) {
