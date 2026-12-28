@@ -1,0 +1,22 @@
+{
+  "id": "/store",
+  "name": "FitMeal 店舗管理",
+  "short_name": "FitMeal店舗",
+  "description": "食事管理サービスの店舗運営アプリ（ジム経営者・トレーナー向け）",
+  "lang": "ja",
+  "start_url": "/store",
+  "scope": "/store",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#059669",
+  "icons": [
+    { "src": "/fitmeal-store-app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/fitmeal-store-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/fitmeal-store-app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "食事一覧", "url": "/store/meals" },
+    { "name": "進捗一覧", "url": "/store/progress" }
+  ]
+}

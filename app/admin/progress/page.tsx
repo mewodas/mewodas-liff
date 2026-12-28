@@ -275,9 +275,9 @@ export default function ProgressPage() {
                     </div>
                     {/* カード行 + 矢印（矢印はカードの中央高さに揃う） */}
                     <div className="flex items-center gap-3">
-                      <div className="grid grid-cols-5 gap-2 text-xs flex-1 min-w-0">
+                      <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs flex-1 min-w-0">
                         {/* 食事カード（4/5幅・PFC内訳付き） */}
-                        <div className="col-span-4">
+                        <div className="min-w-0 sm:col-span-4">
                           <MealCard
                             intakeKcal={item.today.intakeKcal}
                             targetKcal={item.today.targetKcal}
@@ -291,7 +291,7 @@ export default function ProgressPage() {
                           />
                         </div>
                         {/* 体重カード（1/5幅） */}
-                        <div className="col-span-1">
+                        <div className="min-w-0 sm:col-span-1">
                           <WeightCard
                             latest={item.weight.latest}
                             delta={item.weight.deltaFromYesterday}
@@ -361,7 +361,7 @@ function MealCard({
               />
             </div>
           )}
-          <div className="flex items-center gap-2 text-xs text-stone-600">
+          <div className="flex items-center gap-1.5 whitespace-nowrap text-xs text-stone-600">
             <span className="inline-flex items-center gap-0.5 rounded bg-rose-100 text-rose-700 px-1 py-0.5">P <b className="text-rose-800">{Math.round(intakeP)}</b> / {Math.round(targetP)}g</span>
             <span className="inline-flex items-center gap-0.5 rounded bg-amber-100 text-amber-700 px-1 py-0.5">F <b className="text-amber-800">{Math.round(intakeF)}</b> / {Math.round(targetF)}g</span>
             <span className="inline-flex items-center gap-0.5 rounded bg-sky-100 text-sky-700 px-1 py-0.5">C <b className="text-sky-800">{Math.round(intakeC)}</b> / {Math.round(targetC)}g</span>
@@ -379,7 +379,7 @@ function MealCard({
 
 function WeightCard({ latest, delta }: { latest: number | null; delta: number | null }) {
   return (
-    <div className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 flex flex-col gap-1 h-full justify-center">
+    <div className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 flex items-center justify-between gap-1 h-full sm:flex-col sm:items-start sm:justify-center">
       {latest !== null ? (
         <>
           <div className="flex items-baseline gap-1.5 flex-wrap">

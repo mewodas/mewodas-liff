@@ -76,9 +76,9 @@ function LoginInner() {
       >
         <div className="flex items-center justify-center gap-2 mb-1">
           {isStore ? (
-            <Store className="w-5 h-5 text-violet-600" strokeWidth={2.2} />
+            <Store className="w-5 h-5 text-emerald-600" strokeWidth={2.2} />
           ) : (
-            <Lock className="w-5 h-5 text-emerald-600" strokeWidth={2.2} />
+            <Lock className="w-5 h-5 text-violet-600" strokeWidth={2.2} />
           )}
           <h1 className="text-lg font-bold text-stone-900">
             {isStore ? '店舗ログイン' : '管理者ログイン'}
@@ -108,7 +108,7 @@ function LoginInner() {
             onChange={setPassword}
             autoComplete="current-password"
             required
-            accent={isStore ? 'violet' : 'emerald'}
+            accent={isStore ? 'emerald' : 'violet'}
           />
         </div>
         <button
@@ -116,8 +116,8 @@ function LoginInner() {
           disabled={submitting}
           className={`w-full text-white font-bold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center gap-2 ${
             isStore
-              ? 'bg-violet-500 active:bg-violet-700'
-              : 'bg-emerald-500 active:bg-emerald-700'
+              ? 'bg-emerald-600 active:bg-emerald-700'
+              : 'bg-violet-600 active:bg-violet-700'
           }`}
         >
           <LogIn className="w-4 h-4" strokeWidth={2.2} />
